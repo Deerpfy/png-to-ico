@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PNG to ICO - Offline Converter</title>
+  <meta name="description" content="Convert a PNG image into a Windows .ico file entirely in your browser. Pick the embedded sizes and preview each one at true pixel size. Fully offline, no uploads.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="app">
+    <header class="app__header">
+      <h1 class="app__title">PNG to ICO</h1>
+      <p class="app__tagline">Convert a PNG into a Windows icon. Nothing leaves your device.</p>
+    </header>
+
+    <section class="panel" aria-label="Convert PNG to ICO">
+      <!-- Drop zone: drag-and-drop plus a button that opens the hidden file input -->
+      <div id="dropzone" class="dropzone" aria-label="Drop a PNG image here or use the browse button">
+        <svg class="dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <path d="M7 9l5-5 5 5"></path>
+          <path d="M12 4v12"></path>
+        </svg>
+        <p class="dropzone__primary">Drag and drop a PNG image</p>
+        <p class="dropzone__secondary">or</p>
+        <button type="button" id="browse" class="btn btn--secondary browse-btn">Browse files</button>
+        <p class="dropzone__hint">PNG only. You can also paste from the clipboard. Converted on your device.</p>
+        <input id="fileInput" class="hidden-input" type="file" accept="image/png">
+      </div>
+
+      <!-- Loaded source: thumbnail, name, dimensions -->
+      <div id="source" class="source" hidden>
+        <span class="source__thumb checker"><canvas id="sourceCanvas" width="0" height="0"></canvas></span>
+        <div class="source__info">
+          <p id="sourceName" class="source__name"></p>
+          <p id="sourceDims" class="source__meta"></p>
+        </div>
+        <button type="button" id="reset" class="btn btn--secondary">Start over</button>
+      </div>
+
+      <p id="sourceNotice" class="notice notice--inline" role="alert" hidden></p>
+
+      <!-- Options: which icon sizes to embed -->
+      <div class="options">
+        <div class="field">
+          <span class="field__label" id="sizesLabel">Icon sizes</span>
+          <p class="field__hint">Each tile renders at its true pixel size on a transparency checkerboard. Tap a small tile to enlarge it.</p>
+          <div id="sizeGrid" class="sizes" role="group" aria-labelledby="sizesLabel"></div>
+        </div>
+      </div>
+
+      <div class="convert">
+        <button type="button" id="convert" class="btn btn--primary" disabled>Convert to ICO</button>
+        <p id="convertHint" class="convert__hint" role="status" aria-live="polite">Load a PNG to begin.</p>
+      </div>
+    </section>
+
+    <!-- Converted result -->
+    <section id="resultsSection" class="block" aria-label="Converted file" hidden>
+      <h2 class="block__title">Result</h2>
+      <ul class="results">
+        <li class="result">
+          <span class="result__preview checker"><canvas id="resultThumb" class="result__thumb" width="0" height="0"></canvas></span>
+          <div class="result__info">
+            <p id="resultName" class="result__name"></p>
+            <p class="result__meta"><span id="resultSize"></span></p>
+            <p id="resultSizes" class="result__meta"></p>
+          </div>
+          <a id="download" class="result__download" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <path d="M7 11l5 5 5-5"></path>
+              <path d="M12 4v12"></path>
+            </svg>
+            Download
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app__footer">
+    <p>Runs entirely in your browser. No uploads, no network requests, no tracking.</p>
+  </footer>
+
+  <script src="assets/js/tool.js"></script>
+</body>
+</html>
